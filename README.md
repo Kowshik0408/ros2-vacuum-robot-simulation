@@ -1,25 +1,38 @@
-# ros2-vacuum-robot-simulation
-ROS 2 Jazzy–based vacuum cleaning robot simulation featuring LiDAR-driven obstacle avoidance, path tracking, and autonomous navigation in Gazebo.
+# ROS 2 Vacuum Robot Simulation
 
-Milestone 1:Environment Setup and obstacle avoidance.
+A simulated vacuum-cleaning robot in Gazebo that reads a LiDAR scan and turns away from obstacles.
 
-# Overview
-This project implements a autonomous vacuum cleaning robot that navigates through a grid environment, avoids obstacles using simulated sensors, and tracks its path in real time using standard ROS topics and RViz visualization.
+> This is a fork of [Kri311/ros2-vacuum-robot-simulation](https://github.com/Kri311/ros2-vacuum-robot-simulation), where the project was developed.
 
-# Setup
-- ROS 2: Jazzy Jalisco
-- Simulator: Gazebo Harmonic
+## How it works
 
-# Build Instructions
+```mermaid
+flowchart LR
+    G[Gazebo Harmonic] -->|/scan| B[ros_gz bridge] --> N[avoidance.py]
+    N -->|/cmd_vel| B --> G
 ```
+
+The node checks the front section of each scan. If anything is closer than 0.6 m, the robot stops and turns. Otherwise it drives forward.
+
+## Requirements
+
+- ROS 2 Jazzy Jalisco
+- Gazebo Harmonic
+
+## Build and run
+
+```bash
 colcon build --packages-select vacuum_robot_sim
 source install/setup.bash
 
-# This command starts Gazebo Harmonic, spawns the robot, and sets up the communication bridge:
-source install/setup.bash
+# Start Gazebo, spawn the robot and set up the bridge
 ros2 launch vacuum_robot_sim sim.launch.py
 
-# This command runs the Python node that processes LiDAR data to avoid obstacles (for now obstacles is defined manually):
+# In a second terminal, start obstacle avoidance
 source install/setup.bash
 ros2 run vacuum_robot_sim avoidance.py
 ```
+
+## Status
+
+Milestone 1, environment setup and obstacle avoidance, is the current stage.
